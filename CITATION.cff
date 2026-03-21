@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "docker-scope"
+type: software
+version: "0.1.0"
+date-released: "2026-03-21"
+license: MIT
+authors:
+  - family-names: "Ridder"
+    given-names: "Philip"
+    alias: "dc1rp"
+    email: "phil@dc1rp.de"
+repository-code: "https://github.com/dc1rp/docker-scope"
+url: "https://github.com/dc1rp/docker-scope"

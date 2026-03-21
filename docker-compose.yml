@@ -1,0 +1,47 @@
+services:
+  docker-scope:
+    image: docker-scope:${VERSION:-latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VERSION: ${VERSION:-0.1.0}
+    container_name: docker-scope
+    depends_on:
+      - docker-scope-plantuml
+    restart: unless-stopped
+    networks:
+      docker-scope:
+#    ports:
+#      - "80:80"
+    volumes:
+      - docker-scope-data:/app/data
+    environment:
+      PLANTUML_SERVER_URL: http://docker-scope-plantuml:8080
+      ROOT_URL: https://docker-scope.localhost
+
+  docker-scope-plantuml:
+    image: plantuml/plantuml-server:latest
+    container_name: docker-scope-plantuml
+    restart: unless-stopped
+    networks:
+      docker-scope:
+
+  docker-inspect:
+    image: docker-inspect:0.1.0
+    container_name: docker-inspect
+    networks:
+      docker-inspect:
+    volumes:
+      - /run/user/1000/docker.sock:/var/run/docker.sock
+      - docker-scope-data:/app/data
+
+networks:
+  docker-inspect:
+    name: docker-inspect
+  docker-scope:
+    external: true
+
+volumes:
+  docker-scope-data:
+    external: true
