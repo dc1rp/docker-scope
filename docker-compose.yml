@@ -1,6 +1,6 @@
 services:
   docker-scope:
-    image: docker-scope:${VERSION:-latest}
+    image: dc1rp/docker-scope:0.1.0
     build:
       context: .
       dockerfile: Dockerfile
@@ -28,7 +28,7 @@ services:
       docker-scope:
 
   docker-inspect:
-    image: docker-inspect:0.1.0
+    image: dc1rp/docker-inspect:0.1.0
     container_name: docker-inspect
     networks:
       docker-inspect:

@@ -1,11 +1,17 @@
 FROM python:3.12-slim
 
 ARG VERSION=0.1.0
+ARG VCS_REF=unknown
+ARG BUILD_DATE=unknown
+ARG SOURCE_URL="unknown"
+
 LABEL org.opencontainers.image.title="docker-scope" \
-    org.opencontainers.image.version="${VERSION}" \
-    org.opencontainers.image.authors="Philip Ridder <phil@dc1rp.de>" \
-    org.opencontainers.image.licenses="MIT" \
-    org.opencontainers.image.source="https://github.com/dc1rp/docker-scope"
+      org.opencontainers.image.description="Snapshots Docker host and service state into JSON files" \
+      org.opencontainers.image.version="$VERSION" \
+      org.opencontainers.image.revision="$VCS_REF" \
+      org.opencontainers.image.created="$BUILD_DATE" \
+      org.opencontainers.image.source="$SOURCE_URL" \
+      org.opencontainers.image.licenses="MIT"
 
 WORKDIR /app
 
