@@ -9,6 +9,18 @@ It exposes endpoints for:
 
 The API docs are available at `/docs`.
 
+## Example Output
+
+The service can render network and component topology diagrams like these:
+
+### Components Diagram
+
+![Components diagram](docs/images/components.png)
+
+### Networks Diagram
+
+![Networks diagram](docs/images/networks.png)
+
 ## Version
 
 - Current version: `0.1.0`
